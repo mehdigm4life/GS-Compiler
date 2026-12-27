@@ -1,0 +1,43 @@
+name: CI Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/ci-check.yml'
+
+jobs:
+  check:
+    name: Repository check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show environment
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Ref: $GITHUB_REF_NAME"
+          echo "SHA: $GITHUB_SHA"
+          echo "Runner: $(uname -a)"
+
+      - name: Verify key project files
+        run: |
+          set -e
+          for f in GM.pwn README.md pawn.json; do
+            if [ -e "$f" ]; then
+              echo "OK: $f"
+            else
+              echo "MISSING: $f"
+              exit 1
+            fi
+          done
+          echo "All required files are present."
+
+      - name: Summary
+        run: |
+          echo "## CI Check passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Repository: $GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Result: success" >> "$GITHUB_STEP_SUMMARY"
