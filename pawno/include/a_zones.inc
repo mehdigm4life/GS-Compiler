@@ -1,14 +1,5 @@
-/*  SA:MP Functions
- *
- *  ZONES Functions By ~Cueball~
- *  ZONES Functions Aided By Betamaster (locations), Mabako (locations), Simon (finetuning)
- *
- *  (c) Copyright 2005-2008, SA:MP Team
- *
- */
-
 #if defined _zones_included
-	#endinput
+#endinput
 #endif
 #define _zones_included
 #pragma library samp
@@ -16,25 +7,14 @@
 
 #define MAX_ZONE_NAME 28
 
-//---------------------------------------------------------------------------------------------------
-
-//NATIVES: KEEP THESE COMMENTED! THEY WILL STILL SHOW IN THE RIGHT HAND SIDE OF PAWN!
-
-//native GetPlayer2DZone(playerid, zone[], len);
-//native GetPlayer3DZone(playerid, zone[], len);
-//native IsPlayerInZone(playerid, zone[]);
-
-//---------------------------------------------------------------------------------------------------
-
-//OUR MAJOR ARRAY: (GLOBAL)
-
-enum SAZONE_MAIN { //Betamaster
+enum SAZONE_MAIN
+{
 		SAZONE_NAME[28],
 		Float:SAZONE_AREA[6]
 };
 
-static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordinates adopted from Mabako's 'Zones Script' v0.2
-	//	NAME                            AREA (Xmin,Ymin,Zmin,Xmax,Ymax,Zmax)
+static const gSAZones[][SAZONE_MAIN] =
+{
 	{"The Big Ear",	                {-410.00,1403.30,-3.00,-137.90,1681.20,200.00}},
 	{"Aldea Malvada",               {-1372.10,2498.50,0.00,-1277.50,2615.30,200.00}},
 	{"Angel Pine",                  {-2324.90,-2584.20,-6.10,-1964.20,-2212.10,200.00}},
@@ -61,8 +41,8 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Blueberry",                   {104.50,-220.10,2.30,349.60,152.20,200.00}},
 	{"Blueberry",                   {19.60,-404.10,3.80,349.60,-220.10,200.00}},
 	{"Blueberry Acres",             {-319.60,-220.10,0.00,104.50,293.30,200.00}},
-	{"Caligula's Palace",           {2087.30,1543.20,-89.00,2437.30,1703.20,110.90}},
-	{"Caligula's Palace",           {2137.40,1703.20,-89.00,2437.30,1783.20,110.90}},
+	{"Caligulas Palace",           {2087.30,1543.20,-89.00,2437.30,1703.20,110.90}},
+	{"Caligulas Palace",           {2137.40,1703.20,-89.00,2437.30,1783.20,110.90}},
 	{"Calton Heights",              {-2274.10,744.10,-6.10,-1982.30,1358.90,200.00}},
 	{"Chinatown",                   {-2274.10,578.30,-7.60,-2078.60,744.10,200.00}},
 	{"City Hall",                   {-2867.80,277.40,-9.10,-2593.40,458.40,200.00}},
@@ -134,7 +114,7 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Fallow Bridge",               {434.30,366.50,0.00,603.00,555.60,200.00}},
 	{"Fern Ridge",                  {508.10,-139.20,0.00,1306.60,119.50,200.00}},
 	{"Financial",                   {-1871.70,744.10,-6.10,-1701.30,1176.40,300.00}},
-	{"Fisher's Lagoon",             {1916.90,-233.30,-100.00,2131.70,13.80,200.00}},
+	{"Fishers Lagoon",             {1916.90,-233.30,-100.00,2131.70,13.80,200.00}},
 	{"Flint Intersection",          {-187.70,-1596.70,-89.00,17.00,-1276.60,110.90}},
 	{"Flint Range",                 {-594.10,-1648.50,0.00,-187.70,-1276.60,200.00}},
 	{"Fort Carson",                 {-376.20,826.30,-3.00,123.70,1220.40,200.00}},
@@ -198,9 +178,9 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Kincaid Bridge",              {-1339.80,599.20,-89.00,-1213.90,828.10,110.90}},
 	{"Kincaid Bridge",              {-1213.90,721.10,-89.00,-1087.90,950.00,110.90}},
 	{"Kincaid Bridge",              {-1087.90,855.30,-89.00,-961.90,986.20,110.90}},
-	{"King's",                      {-2329.30,458.40,-7.60,-1993.20,578.30,200.00}},
-	{"King's",                      {-2411.20,265.20,-9.10,-1993.20,373.50,200.00}},
-	{"King's",                      {-2253.50,373.50,-9.10,-1993.20,458.40,200.00}},
+	{"Kings",                      {-2329.30,458.40,-7.60,-1993.20,578.30,200.00}},
+	{"Kings",                      {-2411.20,265.20,-9.10,-1993.20,373.50,200.00}},
+	{"Kings",                      {-2253.50,373.50,-9.10,-1993.20,458.40,200.00}},
 	{"LVA Freight Depot",           {1457.30,863.20,-89.00,1777.40,1143.20,110.90}},
 	{"LVA Freight Depot",           {1375.60,919.40,-89.00,1457.30,1203.20,110.90}},
 	{"LVA Freight Depot",           {1277.00,1087.60,-89.00,1375.60,1203.20,110.90}},
@@ -223,7 +203,7 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Last Dime Motel",             {1823.00,596.30,-89.00,1997.20,823.20,110.90}},
 	{"Leafy Hollow",                {-1166.90,-1856.00,0.00,-815.60,-1602.00,200.00}},
 	{"Liberty City",                {-1000.00,400.00,1300.00,-700.00,600.00,1400.00}},
-	{"Lil' Probe Inn",              {-90.20,1286.80,-3.00,153.80,1554.10,200.00}},
+	{"Lil Probe Inn",              {-90.20,1286.80,-3.00,153.80,1554.10,200.00}},
 	{"Linden Side",                 {2749.90,943.20,-89.00,2923.30,1198.90,110.90}},
 	{"Linden Station",              {2749.90,1198.90,-89.00,2923.30,1548.90,110.90}},
 	{"Linden Station",              {2811.20,1229.50,-39.50,2861.20,1407.50,60.40}},
@@ -231,16 +211,16 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Little Mexico",               {1758.90,-1722.20,-89.00,1812.60,-1577.50,110.90}},
 	{"Los Flores",                  {2581.70,-1454.30,-89.00,2632.80,-1393.40,110.90}},
 	{"Los Flores",                  {2581.70,-1393.40,-89.00,2747.70,-1135.00,110.90}},
-	{"Los Santos Airport",    	{1249.60,-2394.30,-89.00,1852.00,-2179.20,110.90}},
-	{"Los Santos Airport",   	{1852.00,-2394.30,-89.00,2089.00,-2179.20,110.90}},
-	{"Los Santos Airport",    	{1382.70,-2730.80,-89.00,2201.80,-2394.30,110.90}},
-	{"Los Santos Airport",    	{1974.60,-2394.30,-39.00,2089.00,-2256.50,60.90}},
-	{"Los Santos Airport",  	{1400.90,-2669.20,-39.00,2189.80,-2597.20,60.90}},
-	{"Los Santos Airport",   	{2051.60,-2597.20,-39.00,2152.40,-2394.30,60.90}},
+	{"Los Santos International",    {1249.60,-2394.30,-89.00,1852.00,-2179.20,110.90}},
+	{"Los Santos International",    {1852.00,-2394.30,-89.00,2089.00,-2179.20,110.90}},
+	{"Los Santos International",    {1382.70,-2730.80,-89.00,2201.80,-2394.30,110.90}},
+	{"Los Santos International",    {1974.60,-2394.30,-39.00,2089.00,-2256.50,60.90}},
+	{"Los Santos International",    {1400.90,-2669.20,-39.00,2189.80,-2597.20,60.90}},
+	{"Los Santos International",    {2051.60,-2597.20,-39.00,2152.40,-2394.30,60.90}},
 	{"Marina",                      {647.70,-1804.20,-89.00,851.40,-1577.50,110.90}},
 	{"Marina",                      {647.70,-1577.50,-89.00,807.90,-1416.20,110.90}},
 	{"Marina",                      {807.90,-1577.50,-89.00,926.90,-1416.20,110.90}},
-	{"Market",                      {787.40,-1416.20,-89.00,1072.60,-1310.20,110.90}},
+	{"Market",              		{787.40,-1416.20,-89.00,1072.60,-1310.20,110.90}},
 	{"Market",                      {952.60,-1310.20,-89.00,1072.60,-1130.80,110.90}},
 	{"Market",                      {1072.60,-1416.20,-89.00,1370.80,-1130.80,110.90}},
 	{"Market",                      {926.90,-1577.50,-89.00,1370.80,-1416.20,110.90}},
@@ -285,11 +265,11 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Pilgrim",                     {2437.30,1383.20,-89.00,2624.40,1783.20,110.90}},
 	{"Pilgrim",                     {2624.40,1383.20,-89.00,2685.10,1783.20,110.90}},
 	{"Pilson Intersection",         {1098.30,2243.20,-89.00,1377.30,2507.20,110.90}},
-	{"Pirates in Men's Pants",      {1817.30,1469.20,-89.00,2027.40,1703.20,110.90}},
+	{"Pirates in Mens Pants",      {1817.30,1469.20,-89.00,2027.40,1703.20,110.90}},
 	{"Playa del Seville",           {2703.50,-2126.90,-89.00,2959.30,-1852.80,110.90}},
 	{"Prickle Pine",                {1534.50,2583.20,-89.00,1848.40,2863.20,110.90}},
-	{"Prickle Pine",                {1117.40,2507.20,-89.00,1534.50,2723.20,110.90}},
-	{"Prickle Pine",                {1848.40,2553.40,-89.00,1938.80,2863.20,110.90}},
+	{"Prickle Pine",          	{1117.40,2507.20,-89.00,1534.50,2723.20,110.90}},
+	{"Prickle Pine",         	{1848.40,2553.40,-89.00,1938.80,2863.20,110.90}},
 	{"Prickle Pine",                {1938.80,2624.20,-89.00,2121.40,2861.50,110.90}},
 	{"Queens",                      {-2533.00,458.40,0.00,-2329.30,578.30,200.00}},
 	{"Queens",                      {-2593.40,54.70,0.00,-2411.20,458.40,200.00}},
@@ -350,8 +330,8 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Temple",                      {952.60,-1130.80,-89.00,1096.40,-937.10,110.90}},
 	{"Temple",                      {1096.40,-1130.80,-89.00,1252.30,-1026.30,110.90}},
 	{"Temple",                      {1096.40,-1026.30,-89.00,1252.30,-910.10,110.90}},
-	{"The Camel's Toe",             {2087.30,1203.20,-89.00,2640.40,1383.20,110.90}},
-	{"The Clown's Pocket",          {2162.30,1783.20,-89.00,2437.30,1883.20,110.90}},
+	{"The Camels Toe",             {2087.30,1203.20,-89.00,2640.40,1383.20,110.90}},
+	{"The Clowns Pocket",          {2162.30,1783.20,-89.00,2437.30,1883.20,110.90}},
 	{"The Emerald Isle",            {2011.90,2202.70,-89.00,2237.40,2508.20,110.90}},
 	{"The Farm",                    {-1209.60,-1317.10,114.90,-908.10,-787.30,251.90}},
 	{"The Four Dragons Casino",     {1817.30,863.20,-89.00,2027.30,1083.20,110.90}},
@@ -391,7 +371,6 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Willowfield",                 {2324.00,-2059.20,-89.00,2541.70,-1852.80,110.90}},
 	{"Willowfield",                 {2541.70,-2059.20,-89.00,2703.50,-1941.40,110.90}},
 	{"Yellow Bell Station",         {1377.40,2600.40,-21.90,1492.40,2687.30,78.00}},
-	// Main Zones
 	{"Los Santos",                  {44.60,-2892.90,-242.90,2997.00,-768.00,900.00}},
 	{"Las Venturas",                {869.40,596.30,-242.90,2997.00,2993.80,900.00}},
 	{"Bone County",                 {-480.50,596.30,-242.90,869.40,2993.80,900.00}},
@@ -403,17 +382,7 @@ static const gSAZones[][SAZONE_MAIN] = {  // Majority of names and area coordina
 	{"Whetstone",                   {-2997.40,-2892.90,-242.90,-1213.90,-1115.50,900.00}}
 };
 
-//---------------------------------------------------------------------------------------------------
-
-/* GetPlayer2DZone(playerid, zone[], len)
- * @Info:   Used to retrieve the players zone/area name. DOES NOT COMPARE HEIGHTS!
- *
- * @params: playerid      - The id of the player whose zone you will retrieve.
- * @params: zone[]        - The string with which the zone name will be formatted into.
- * @params: len		  - The maximum length you wish to format the zone name into. RECOMMENDED 28!
- */
-
-stock GetPlayer2DZone(playerid, zone[], len) //Credits to Cueball, Betamaster, Mabako, and Simon (for finetuning).
+stock GetPlayer2DZone(playerid, zone[], len)
 {
 	new Float:x, Float:y, Float:z;
 	GetPlayerPos(playerid, x, y, z);
@@ -421,23 +390,15 @@ stock GetPlayer2DZone(playerid, zone[], len) //Credits to Cueball, Betamaster, M
  	{
 		if(x >= gSAZones[i][SAZONE_AREA][0] && x <= gSAZones[i][SAZONE_AREA][3] && y >= gSAZones[i][SAZONE_AREA][1] && y <= gSAZones[i][SAZONE_AREA][4])
 		{
-		    return format(zone, len, gSAZones[i][SAZONE_NAME], 0);
+		    format(zone, len, gSAZones[i][SAZONE_NAME], 0);
+		    return i;
+
 		}
 	}
 	return 0;
 }
 
-//---------------------------------------------------------------------------------------------------
-
-/* GetPlayer3DZone(playerid, zone[], len)
- * @Info:   Used to retrieve the players zone/area name and comparing with heights.
- *
- * @params: playerid      - The id of the player whose zone you will retrieve.
- * @params: zone[]        - The string with which the zone name will be formatted into.
- * @params: len		  - The maximum length you wish to format the zone name into. RECOMMENDED 28!
- */
-
-stock GetPlayer3DZone(playerid, zone[], len) //Credits to Cueball, Betamaster, Mabako, and Simon (for finetuning).
+stock GetPlayer3DZone(playerid, zone[], len)
 {
 	new Float:x, Float:y, Float:z;
 	GetPlayerPos(playerid, x, y, z);
@@ -445,22 +406,14 @@ stock GetPlayer3DZone(playerid, zone[], len) //Credits to Cueball, Betamaster, M
  	{
 		if(x >= gSAZones[i][SAZONE_AREA][0] && x <= gSAZones[i][SAZONE_AREA][3] && y >= gSAZones[i][SAZONE_AREA][1] && y <= gSAZones[i][SAZONE_AREA][4] && z >= gSAZones[i][SAZONE_AREA][2] && z <= gSAZones[i][SAZONE_AREA][5])
 		{
-		    return format(zone, len, gSAZones[i][SAZONE_NAME], 0);
+		    format(zone, len, gSAZones[i][SAZONE_NAME], 0);
+		    return i;
 		}
 	}
 	return 0;
 }
 
-//---------------------------------------------------------------------------------------------------
-
-/* IsPlayerInZone(playerid, zone[])
- * @Info:   Used to check if the player is inside the zone[] parameter.
- *
- * @params: playerid      - The id of the player whose zone you will check.
- * @params: zone[]        - The string with which we will compare the players zone name to.
- */
-
-stock IsPlayerInZone(playerid, zone[]) //Credits to Cueball, Betamaster, Mabako, and Simon (for finetuning).
+stock IsPlayerInZone(playerid, zone[])
 {
 	new TmpZone[MAX_ZONE_NAME];
 	GetPlayer3DZone(playerid, TmpZone, sizeof(TmpZone));
@@ -472,15 +425,28 @@ stock IsPlayerInZone(playerid, zone[]) //Credits to Cueball, Betamaster, Mabako,
 	return 0;
 }
 
-stock GetZone(Float: x, Float: y, zone[]) //Credits to Cueball, Betamaster, Mabako, and Simon (for finetuning).
+stock GetCar3DZone(vehicleid, zone[], len)
+{
+	new Float:x, Float:y, Float:z;
+	GetVehiclePos(vehicleid, x, y, z);
+ 	for(new i = 0; i != sizeof(gSAZones); i++ )
+ 	{
+		if(x >= gSAZones[i][SAZONE_AREA][0] && x <= gSAZones[i][SAZONE_AREA][3] && y >= gSAZones[i][SAZONE_AREA][1] && y <= gSAZones[i][SAZONE_AREA][4] && z >= gSAZones[i][SAZONE_AREA][2] && z <= gSAZones[i][SAZONE_AREA][5])
+		{
+		    return format(zone, len, gSAZones[i][SAZONE_NAME], 0);
+		}
+	}
+	return 0;
+}
+
+stock GetPoint3DZone(Float:x , Float:y , Float:z, zone[], len)
 {
  	for(new i = 0; i != sizeof(gSAZones); i++ )
  	{
-		if(x >= gSAZones[i][SAZONE_AREA][0] && x <= gSAZones[i][SAZONE_AREA][3] && y >= gSAZones[i][SAZONE_AREA][1] && y <= gSAZones[i][SAZONE_AREA][4])
+		if(x >= gSAZones[i][SAZONE_AREA][0] && x <= gSAZones[i][SAZONE_AREA][3] && y >= gSAZones[i][SAZONE_AREA][1] && y <= gSAZones[i][SAZONE_AREA][4] && z >= gSAZones[i][SAZONE_AREA][2] && z <= gSAZones[i][SAZONE_AREA][5])
 		{
-		    return format(zone, MAX_ZONE_NAME, gSAZones[i][SAZONE_NAME], 0);
+		    return format(zone, len, gSAZones[i][SAZONE_NAME], 0);
 		}
 	}
-	
 	return 0;
 }

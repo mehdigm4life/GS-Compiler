@@ -6302,6 +6302,10 @@ public OnPlayerClickPlayer(playerid, clickedplayerid, source)
 	#endif
 #endif
 
+#if defined _ALS_OnPlayerCommandText
+	#undef OnPlayerCommandText
+#endif
+
 public OnPlayerCommandText(playerid, cmdtext[])
 {
 	if(ACInfo[playerid][acKicked] > 0) return 1;
@@ -6324,18 +6328,17 @@ public OnPlayerCommandText(playerid, cmdtext[])
 	#if AC_USE_NPC
 		}
 	#endif
-	#if defined ac_OnPlayerCommandText
-		return ac_OnPlayerCommandText(playerid, cmdtext);
+	#if defined izcmd_OnPlayerCommandText
+		return izcmd_OnPlayerCommandText(playerid, cmdtext);
 	#else
-		return 0;
+		#if defined ac_OnPlayerCommandText
+			return ac_OnPlayerCommandText(playerid, cmdtext);
+		#else
+			return 0;
+		#endif
 	#endif
 }
 
-#if defined _ALS_OnPlayerCommandText
-	#undef OnPlayerCommandText
-#else
-	#define _ALS_OnPlayerCommandText
-#endif
 #define OnPlayerCommandText ac_OnPlayerCommandText
 #if defined ac_OnPlayerCommandText
 	forward ac_OnPlayerCommandText(playerid, cmdtext[]);

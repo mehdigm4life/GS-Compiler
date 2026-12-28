@@ -604,6 +604,7 @@ new Iterator:Fabricas<MAX_FABRICAS>;
 new Iterator:Actores<MAX_ACTORS>;
 new Iterator:Territorios<MAX_TERRITORIOS>;
 new Iterator:Admin<MAX_PLAYERS>;
+new Iterator:Plantas<MAX_MARIHUANA>;
 
 //Barras BANDAS LABEL
 new Text3D:cIndicator[MAX_PLAYERS];
@@ -9262,7 +9263,7 @@ Funcion:DetectGodMode(playerid)
     }
     return 1;
 }
-static MostrarDialog(playerid, dialogid, style, const caption[], const info[], const button1[], const button2[])
+static MostrarDialog(playerid, dialogid, style, caption[], info[], button1[], button2[])
 {
 	#if DEBUG_GM == 1
 	printf("(MostrarDialog) dialogid: %d", dialogid);

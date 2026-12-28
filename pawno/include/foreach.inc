@@ -467,6 +467,7 @@ Create the internal iterators.
 
 #if !defined BOTSYNC_IS_BOT
 	new
+		Iterator:StreamedPlayer[MAX_PLAYERS]<MAX_PLAYERS>,
 		Iterator:Player<MAX_PLAYERS>;
 	
 	#if defined _FOREACH_BOT && !defined FOREACH_NO_BOTS
@@ -882,6 +883,7 @@ Notes:
 		#else
 			Iter_Remove(Player, playerid);
 		#endif
+		Iter_Clear(StreamedPlayer[playerid]);
 	}
 #endif
 
@@ -1284,3 +1286,164 @@ Notes:
 #define _Y_ITER_INT_SIZE:%0(%2[%1]@YSII_Ag)) %0(%2@YSII_Ag[]))
 
 #define Iter_InternalSize(%1) (_:_Y_ITER_INT_SIZE:sizeof (%1@YSII_Ag))
+
+/*----------------------------------------------------------------------------*\
+ StreamedPlayer iterator (per-player streamed players, YSI y_foreach extension)
+\*----------------------------------------------------------------------------*/
+
+#if !defined BOTSYNC_IS_BOT
+	public OnPlayerStreamIn(playerid, forplayerid)
+	{
+		Iter_Add(StreamedPlayer[forplayerid], playerid);
+		#if defined Iter_OnPlayerStreamIn
+			return Iter_OnPlayerStreamIn(playerid, forplayerid);
+		#else
+			return 1;
+		#endif
+	}
+	#if defined _ALS_OnPlayerStreamIn
+		#undef OnPlayerStreamIn
+	#else
+		#define _ALS_OnPlayerStreamIn
+	#endif
+	#define OnPlayerStreamIn Iter_OnPlayerStreamIn
+	#if defined Iter_OnPlayerStreamIn
+		forward Iter_OnPlayerStreamIn(playerid, forplayerid);
+	#endif
+
+	public OnPlayerStreamOut(playerid, forplayerid)
+	{
+		Iter_Remove(StreamedPlayer[forplayerid], playerid);
+		#if defined Iter_OnPlayerStreamOut
+			return Iter_OnPlayerStreamOut(playerid, forplayerid);
+		#else
+			return 1;
+		#endif
+	}
+	#if defined _ALS_OnPlayerStreamOut
+		#undef OnPlayerStreamOut
+	#else
+		#define _ALS_OnPlayerStreamOut
+	#endif
+	#define OnPlayerStreamOut Iter_OnPlayerStreamOut
+	#if defined Iter_OnPlayerStreamOut
+		forward Iter_OnPlayerStreamOut(playerid, forplayerid);
+	#endif
+#endif
+
+/*----------------------------------------------------------------------------*\
+ Vehicle / StreamedVehicle iterators (YSI y_foreach extension)
+\*----------------------------------------------------------------------------*/
+
+#if !defined BOTSYNC_IS_BOT
+	new
+		Iterator:Vehicle<MAX_VEHICLES>,
+		Iterator:StreamedVehicle[MAX_PLAYERS]<MAX_VEHICLES>;
+
+	stock Iter_VehicleDo(bool:add, vehicleid)
+	{
+		if (add)
+			Iter_Add(Vehicle, vehicleid);
+		else
+			Iter_Remove(Vehicle, vehicleid);
+	}
+
+	stock Iter_CreateVehicle(modelid, Float:x, Float:y, Float:z, Float:angle, color1, color2, respawn_delay, bool:addsiren = false)
+	{
+		#if defined GetActorPos
+			new ret = CreateVehicle(modelid, x, y, z, angle, color1, color2, respawn_delay, addsiren);
+		#else
+			#pragma unused addsiren
+			new ret = CreateVehicle(modelid, x, y, z, angle, color1, color2, respawn_delay);
+		#endif
+		if (ret) Iter_VehicleDo(true, ret);
+		return ret;
+	}
+	#if defined _ALS_CreateVehicle
+		#undef CreateVehicle
+	#else
+		#define _ALS_CreateVehicle
+	#endif
+	#define CreateVehicle Iter_CreateVehicle
+
+	stock Iter_AddStaticVehicle(modelid, Float:x, Float:y, Float:z, Float:angle, color1, color2)
+	{
+		new ret = AddStaticVehicle(modelid, x, y, z, angle, color1, color2);
+		if (ret) Iter_VehicleDo(true, ret);
+		return ret;
+	}
+	#if defined _ALS_AddStaticVehicle
+		#undef AddStaticVehicle
+	#else
+		#define _ALS_AddStaticVehicle
+	#endif
+	#define AddStaticVehicle Iter_AddStaticVehicle
+
+	stock Iter_AddStaticVehicleEx(modelid, Float:x, Float:y, Float:z, Float:angle, color1, color2, respawn_delay, bool:addsiren = false)
+	{
+		#if defined GetActorPos
+			new ret = AddStaticVehicleEx(modelid, x, y, z, angle, color1, color2, respawn_delay, addsiren);
+		#else
+			#pragma unused addsiren
+			new ret = AddStaticVehicleEx(modelid, x, y, z, angle, color1, color2, respawn_delay);
+		#endif
+		if (ret) Iter_VehicleDo(true, ret);
+		return ret;
+	}
+	#if defined _ALS_AddStaticVehicleEx
+		#undef AddStaticVehicleEx
+	#else
+		#define _ALS_AddStaticVehicleEx
+	#endif
+	#define AddStaticVehicleEx Iter_AddStaticVehicleEx
+
+	stock Iter_DestroyVehicle(vehicleid)
+	{
+		Iter_VehicleDo(false, vehicleid);
+		return DestroyVehicle(vehicleid);
+	}
+	#if defined _ALS_DestroyVehicle
+		#undef DestroyVehicle
+	#else
+		#define _ALS_DestroyVehicle
+	#endif
+	#define DestroyVehicle Iter_DestroyVehicle
+
+	public OnVehicleStreamIn(vehicleid, forplayerid)
+	{
+		Iter_Add(StreamedVehicle[forplayerid], vehicleid);
+		#if defined Iter_OnVehicleStreamIn
+			return Iter_OnVehicleStreamIn(vehicleid, forplayerid);
+		#else
+			return 1;
+		#endif
+	}
+	#if defined _ALS_OnVehicleStreamIn
+		#undef OnVehicleStreamIn
+	#else
+		#define _ALS_OnVehicleStreamIn
+	#endif
+	#define OnVehicleStreamIn Iter_OnVehicleStreamIn
+	#if defined Iter_OnVehicleStreamIn
+		forward Iter_OnVehicleStreamIn(vehicleid, forplayerid);
+	#endif
+
+	public OnVehicleStreamOut(vehicleid, forplayerid)
+	{
+		Iter_Remove(StreamedVehicle[forplayerid], vehicleid);
+		#if defined Iter_OnVehicleStreamOut
+			return Iter_OnVehicleStreamOut(vehicleid, forplayerid);
+		#else
+			return 1;
+		#endif
+	}
+	#if defined _ALS_OnVehicleStreamOut
+		#undef OnVehicleStreamOut
+	#else
+		#define _ALS_OnVehicleStreamOut
+	#endif
+	#define OnVehicleStreamOut Iter_OnVehicleStreamOut
+	#if defined Iter_OnVehicleStreamOut
+		forward Iter_OnVehicleStreamOut(vehicleid, forplayerid);
+	#endif
+#endif
