@@ -25,7 +25,7 @@ jobs:
       - name: Verify key project files
         run: |
           set -e
-          for f in GM.pwn README.md pawn.json; do
+          for f in GM.pwn README.md server.cfg pawno/include app; do
             if [ -e "$f" ]; then
               echo "OK: $f"
             else
